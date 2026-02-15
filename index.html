@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Offer Portal</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f6fa;
+      color: #222;
+    }
+
+    header {
+      background: #1e272e;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .warning {
+      color: #ffdd59;
+      font-weight: bold;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: white;
+      width: 400px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    textarea {
+      height: 70px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0fbcf9;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00a8ff;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+    }
+
+    /* Popup Styling */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-box {
+      background: white;
+      padding: 25px;
+      width: 400px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .checkbox-line {
+      display: block;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+
+    .popup-box button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Popup Consent -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box">
+      <h2>Consent Required</h2>
+      <p>
+        By continuing, you agree that we can store and use your submitted data for recruitment purposes.
+      </p>
+      <label class="checkbox-line">
+        <input type="checkbox" id="consentCheck" />
+        I agree to the data usage policy
+      </label>
+      <button id="acceptBtn" disabled>Accept & Continue</button>
+    </div>
+  </div>
+
+  <!-- Main Website -->
+  <header>
+    <h1>Job Offer Website</h1>
+    <p class="warning">⚠️ Only 18+ candidates are allowed to apply.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Apply for Job</h2>
+
+      <form id="jobForm">
+        <label>Full Name</label>
+        <input type="text" id="name" required />
+
+        <label>Email</label>
+        <input type="email" id="email" required />
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required />
+
+        <label>Age</label>
+        <input type="number" id="age" required min="18" />
+
+        <label>City</label>
+        <input type="text" id="city" required />
+
+        <label>Skills</label>
+        <textarea id="skills" required></textarea>
+
+        <button type="submit">Submit Application</button>
+      </form>
+
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <script>
+    const popupOverlay = document.getElementById("popupOverlay");
+    const consentCheck = document.getElementById("consentCheck");
+    const acceptBtn = document.getElementById("acceptBtn");
+
+    consentCheck.addEventListener("change", () => {
+      acceptBtn.disabled = !consentCheck.checked;
+    });
+
+    acceptBtn.addEventListener("click", () => {
+      popupOverlay.style.display = "none";
+    });
+
+    document.getElementById("jobForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let age = document.getElementById("age").value;
+
+      if (age < 18) {
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerText = "❌ You must be 18+ to apply.";
+        return;
+      }
+
+      document.getElementById("message").style.color = "green";
+      document.getElementById("message").innerText = "✅ Application submitted successfully!";
+
+      const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        age: document.getElementById("age").value,
+        city: document.getElementById("city").value,
+        skills: document.getElementById("skills").value,
+      };
+
+      console.log("Submitted Data:", data);
+
+      document.getElementById("jobForm").reset();
+    });
+  </script>
+
+</body>
+</html>
